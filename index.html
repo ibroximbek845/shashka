@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shashka AI Yordamchisi</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="status-dot ready" id="statusDot"></span>
+        <strong>Shashka AI (8×8)</strong>
+      </div>
+      <div class="role-switch">
+        <button id="btnRoleW" class="role-btn active">Men: Oq</button>
+        <button id="btnRoleB" class="role-btn">Men: Qora</button>
+      </div>
+    </header>
+
+    <section class="analysis-bar">
+      <div class="eval-badge" id="evalScore">0.0</div>
+      <div class="best-move-box">
+        <span class="label" id="turnPrompt">Sizning eng kuchli yurishingiz:</span>
+        <strong id="bestMoveText">Hisoblanmoqda...</strong>
+        <span class="depth-info" id="depthInfo">Depth: 0</span>
+      </div>
+      <select id="aiTime" class="select-sm" title="Hisoblash vaqti">
+        <option value="800">Tez (0.8s)</option>
+        <option value="1800" selected>Kuchli (1.8s)</option>
+        <option value="3500">Maks (3.5s)</option>
+      </select>
+    </section>
+
+    <section class="board-wrapper">
+      <div id="board" class="board"></div>
+      <svg id="arrowLayer" class="arrow-layer" viewBox="0 0 800 800">
+        <defs>
+          <marker id="arrowhead" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
+            <polygon points="0 0, 6 3, 0 6" fill="#22c55e" />
+          </marker>
+        </defs>
+      </svg>
+    </section>
+
+    <section class="controls-row">
+      <button id="btnPlayBest" class="btn primary sm">Tavsiyani yurish</button>
+      <button id="btnUndo" class="btn sm">Orqaga</button>
+      <button id="btnReset" class="btn sm danger">Qayta</button>
+    </section>
+
+    <footer class="status-log" id="statusLog">Rus shashkasi qoidalari faol (urish majburiy).</footer>
+  </div>
+
+  <script src="rules.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
